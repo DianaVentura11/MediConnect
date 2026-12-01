@@ -1,0 +1,376 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #fff5f8;
+    color: #694b59;
+}
+
+/* ENCABEZADO */
+.encabezado {
+    background: #ffffff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(225, 153, 177, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d77e9c;
+}
+
+.logo h2 {
+    font-size: 24px;
+}
+
+.icono {
+    font-size: 30px;
+    color: #e89bb5;
+}
+
+.encabezado p {
+    color: #b58b9b;
+    font-size: 14px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+/* PRESENTACIÓN */
+.presentacion {
+    padding: 25px;
+}
+
+.etiqueta {
+    background: #fce2eb;
+    color: #c76f91;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.presentacion h1 {
+    color: #bd718e;
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 30px 0 20px;
+}
+
+.presentacion > p {
+    color: #987b88;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* GATITO Y MAPA */
+.visuales-inicio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 35px;
+    align-items: stretch;
+}
+
+/* IMAGEN DEL GATITO */
+.imagen-medica {
+    background: white;
+    border-radius: 25px;
+    padding: 20px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.gatito-medico {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(207, 133, 159, 0.15));
+}
+
+.imagen-medica p {
+    margin-top: 10px;
+    color: #bd718e;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* MAPA DE HOSPITALES */
+.mapa-inicio-contenedor {
+    background: white;
+    border-radius: 25px;
+    padding: 18px;
+    box-shadow: 0 5px 20px rgba(207, 133, 159, 0.10);
+    min-width: 0;
+}
+
+.mapa-inicio-contenedor h2 {
+    color: #bd718e;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.mapa-inicio-contenedor > p {
+    color: #987b88;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+#mapa-inicio {
+    width: 100%;
+    height: 260px;
+    border-radius: 15px;
+    border: 2px solid #fce2eb;
+    z-index: 1;
+}
+
+.texto-mapa {
+    display: block;
+    margin-top: 12px;
+    color: #bd718e;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* POPUPS DEL MAPA */
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    color: #694b59;
+}
+
+.leaflet-popup-content {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FORMULARIOS */
+.formulario-contenedor {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(207, 133, 159, 0.13);
+}
+
+.formulario-contenedor h2 {
+    color: #bd718e;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #a88c98;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    margin-bottom: 8px;
+    color: #805d6d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form input {
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #f1d5df;
+    border-radius: 12px;
+    outline: none;
+    background: #fffafb;
+    color: #694b59;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #e69ab4;
+    box-shadow: 0 0 0 3px #fce8ef;
+}
+
+form button {
+    background: #e89bb5;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #d77e9c;
+    transform: translateY(-2px);
+}
+
+form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.nota {
+    text-align: center;
+    margin-top: 25px;
+    color: #a88c98;
+    font-size: 13px;
+}
+
+.nota a {
+    color: #d77e9c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nota a:hover {
+    text-decoration: underline;
+}
+
+#mensaje,
+#mensajeLogin,
+#mensajeCambioPassword {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #b58b9b;
+    font-size: 13px;
+}
+
+/* TABLETS */
+@media (max-width: 1050px) {
+
+    .contenedor {
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .presentacion {
+        padding: 10px;
+    }
+
+    .presentacion h1 {
+        font-size: 35px;
+    }
+
+    .visuales-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .gatito-medico {
+        width: 190px;
+    }
+
+    #mapa-inicio {
+        height: 240px;
+    }
+
+}
+
+/* CELULARES */
+@media (max-width: 800px) {
+
+    .contenedor {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 25px auto;
+    }
+
+    .presentacion {
+        text-align: center;
+    }
+
+    .presentacion h1 {
+        font-size: 34px;
+    }
+
+    .visuales-inicio {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .formulario-contenedor {
+        padding: 25px;
+    }
+
+    .presentacion h1 {
+        font-size: 29px;
+    }
+
+    .visuales-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .gatito-medico {
+        width: 210px;
+    }
+
+    #mapa-inicio {
+        height: 250px;
+    }
+
+}
+/* BUSCADOR DE HOSPITALES */
+#buscar-hospital {
+    width: 100%;
+    padding: 11px;
+    margin: 5px 0 8px;
+    border: 1px solid #f1d5df;
+    border-radius: 10px;
+    outline: none;
+    background: #fffafb;
+    color: #694b59;
+    font-size: 12px;
+}
+
+#buscar-hospital:focus {
+    border-color: #e69ab4;
+    box-shadow: 0 0 0 3px #fce8ef;
+}
+
+#resultado-hospitales {
+    color: #bd718e;
+    font-size: 11px;
+    margin-bottom: 8px;
+}

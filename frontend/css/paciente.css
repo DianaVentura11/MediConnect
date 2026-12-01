@@ -1,0 +1,653 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: #fff5f8;
+    color: #694b59;
+}
+
+/* MENÚ LATERAL */
+.menu {
+    width: 250px;
+    min-height: 100vh;
+    background: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #f5dce5;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d77e9c;
+    margin-bottom: 50px;
+}
+
+.logo span {
+    font-size: 30px;
+}
+
+.logo h2 {
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #987b88;
+    padding: 14px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.activo {
+    background: #fce5ed;
+    color: #c76f91;
+}
+
+#btnCerrarSesion {
+    margin-top: auto;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #fce5ed;
+    color: #c76f91;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#btnCerrarSesion:hover {
+    background: #f7d2df;
+}
+
+/* CONTENIDO GENERAL */
+.contenido {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.vista {
+    width: 100%;
+}
+
+.oculto {
+    display: none;
+}
+
+/* ENCABEZADO */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.encabezado h1 {
+    color: #bd718e;
+    margin-bottom: 8px;
+}
+
+.encabezado p {
+    color: #987b88;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f5d5e1;
+    color: #bd718e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* BIENVENIDA */
+.bienvenida {
+    background: linear-gradient(120deg, #fce2eb, #f9d5e2);
+    padding: 40px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.bienvenida span,
+.titulo-seccion span,
+.formulario-titulo span {
+    color: #c76f91;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.bienvenida h2 {
+    margin: 15px 0;
+    font-size: 28px;
+    color: #a85e7b;
+}
+
+.bienvenida p {
+    color: #987b88;
+    line-height: 1.6;
+}
+
+.icono-salud {
+    font-size: 80px;
+    color: #d77e9c;
+}
+
+/* BOTONES */
+.boton-principal {
+    background: #e89bb5;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.boton-principal:hover {
+    background: #d77e9c;
+    transform: translateY(-2px);
+}
+
+.boton-principal:disabled {
+    background: #e5cbd4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* TARJETAS DEL INICIO */
+.seccion {
+    margin-bottom: 35px;
+}
+
+.seccion h2,
+.seccion-citas h2 {
+    color: #bd718e;
+    margin-bottom: 20px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta,
+.perfil {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(207, 133, 159, 0.10);
+    border: 1px solid #f9e6ed;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(207, 133, 159, 0.16);
+}
+
+.tarjeta .icono {
+    font-size: 32px;
+    color: #d77e9c;
+    margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+    color: #a85e7b;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: #987b88;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.tarjeta button {
+    background: #e89bb5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tarjeta button:hover {
+    background: #d77e9c;
+}
+
+/* TÍTULOS DE SECCIONES */
+.titulo-seccion {
+    margin-bottom: 30px;
+}
+
+.titulo-seccion h1 {
+    color: #bd718e;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.titulo-seccion p {
+    color: #987b88;
+}
+
+/* RESUMEN DE CITAS */
+.resumen-citas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.resumen-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #f9e6ed;
+    box-shadow: 0 5px 18px rgba(207, 133, 159, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.resumen-icono {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #fce5ed;
+    color: #d77e9c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+}
+
+.resumen-card p {
+    color: #987b88;
+    margin-bottom: 5px;
+}
+
+.resumen-card h2 {
+    color: #bd718e;
+    font-size: 27px;
+}
+
+/* FORMULARIO DE CITAS */
+.formulario-cita {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #f9e6ed;
+    box-shadow: 0 6px 20px rgba(207, 133, 159, 0.08);
+    margin-bottom: 35px;
+}
+
+.formulario-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.formulario-titulo h2 {
+    color: #a85e7b;
+    margin: 8px 0;
+}
+
+.formulario-titulo p {
+    color: #987b88;
+}
+
+.icono-formulario {
+    font-size: 45px;
+    color: #d77e9c;
+    background: #fce5ed;
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    color: #a85e7b;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #f0d6e0;
+    border-radius: 10px;
+    outline: none;
+    background: #fffafd;
+    color: #694b59;
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #d77e9c;
+    box-shadow: 0 0 0 3px rgba(215, 126, 156, 0.10);
+}
+
+.campo select:disabled {
+    background: #f8f0f3;
+    color: #b69ba6;
+    cursor: not-allowed;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo small {
+    margin-top: 7px;
+    color: #b18b9b;
+}
+
+.campos-dobles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tipo-cita {
+    background: #fff4f8;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.tipo-cita span {
+    display: block;
+    color: #987b88;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.tipo-cita div {
+    color: #bd718e;
+    font-weight: bold;
+}
+
+.nota-formulario {
+    color: #b18b9b;
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* LISTAS DE CITAS */
+.seccion-citas {
+    margin-bottom: 35px;
+}
+
+.lista-citas {
+    display: grid;
+    gap: 15px;
+}
+
+.estado-vacio {
+    background: white;
+    border: 1px dashed #eecbd8;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.estado-vacio span {
+    font-size: 40px;
+    color: #d77e9c;
+}
+
+.estado-vacio h3 {
+    color: #a85e7b;
+    margin: 12px 0;
+}
+
+.estado-vacio p {
+    color: #987b88;
+}
+
+/* TARJETA DE CITA */
+.cita-card {
+    background: white;
+    border: 1px solid #f5dce5;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(207, 133, 159, 0.07);
+}
+
+.cita-card h3 {
+    color: #a85e7b;
+    margin-bottom: 9px;
+}
+
+.cita-card p {
+    color: #987b88;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.estado-cita {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fff0d9;
+    color: #a97836;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.estado-confirmada {
+    background: #e4f4e8;
+    color: #56865f;
+}
+
+.estado-cancelada {
+    background: #fce5ed;
+    color: #bd718e;
+}
+
+.estado-realizada {
+    background: #e9e6f8;
+    color: #77669d;
+}
+
+.btn-cancelar {
+    background: #fce5ed;
+    color: #c76f91;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-cancelar:hover {
+    background: #f7d2df;
+}
+
+/* PERFIL */
+.perfil {
+    max-width: 650px;
+    text-align: center;
+}
+
+.perfil-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 27px;
+    margin: 0 auto 15px;
+}
+
+.perfil h2 {
+    color: #a85e7b;
+}
+
+.etiqueta-rol {
+    color: #bd718e;
+    margin-top: 7px;
+}
+
+.datos-perfil {
+    text-align: left;
+    border-top: 1px solid #f5dce5;
+    margin-top: 25px;
+    padding-top: 15px;
+}
+
+.datos-perfil p {
+    margin: 15px 0;
+    color: #987b88;
+}
+
+/* MENSAJES PENDIENTES */
+.mensaje-pendiente {
+    background: white;
+    border: 1px solid #f9e6ed;
+    border-radius: 20px;
+    text-align: center;
+    padding: 60px 20px;
+    box-shadow: 0 6px 20px rgba(207, 133, 159, 0.08);
+}
+
+.mensaje-pendiente div {
+    font-size: 55px;
+    color: #d77e9c;
+}
+
+.mensaje-pendiente h2 {
+    color: #a85e7b;
+    margin: 15px 0;
+}
+
+.mensaje-pendiente p {
+    color: #987b88;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    body {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #btnCerrarSesion {
+        margin-top: 20px;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .bienvenida {
+        padding: 25px;
+    }
+
+    .bienvenida h2 {
+        font-size: 22px;
+    }
+
+    .icono-salud {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 500px) {
+    .campos-dobles,
+    .resumen-citas {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-cita {
+        padding: 20px;
+    }
+
+    .cita-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .titulo-seccion h1 {
+        font-size: 25px;
+    }
+
+    .bienvenida {
+        gap: 10px;
+    }
+}

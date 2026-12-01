@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect</title>
+
+    <link rel="stylesheet" href="/css/estilo.css">
+    <link rel="icon" type="image/png" href="/html/gatito.jpg">
+
+    <!-- LEAFLET -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- MARKER CLUSTER -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script src="/js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <div class="logo">
+            <span class="icono">✚</span>
+            <h2>MediConnect</h2>
+        </div>
+
+        <p>Tu bienestar, nuestra conexión</p>
+
+    </header>
+
+
+    <main class="contenedor">
+
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion">
+
+            <span class="etiqueta">
+                BIENVENIDO A MEDICONNECT
+            </span>
+
+            <h1>Cuida de ti, comienza aquí.</h1>
+
+            <p>
+                Un espacio pensado para conectar contigo
+                y acompañarte en el cuidado de tu bienestar.
+            </p>
+
+
+            <!-- GATITO Y MAPA -->
+            <div class="visuales-inicio">
+
+                <!-- GATITO -->
+                <div class="imagen-medica">
+
+                    <img
+                        src="/html/gatito.jpg"
+                        alt="Gatito doctor de MediConnect"
+                        class="gatito-medico"
+                    >
+
+                    <p>Tu salud merece atención. 🩷</p>
+
+                </div>
+
+
+                <!-- MAPA DE HOSPITALES -->
+                <div class="mapa-inicio-contenedor">
+
+                    <h2>Encuentra hospitales</h2>
+
+                    <p>
+                        Explora los establecimientos de salud
+                        de San Luis Potosí.
+                    </p>
+
+                    <!-- BUSCADOR -->
+                    <input
+                        type="text"
+                        id="buscar-hospital"
+                        placeholder="Buscar hospital o municipio..."
+                        autocomplete="off"
+                    >
+
+                    <!-- RESULTADOS -->
+                    <p id="resultado-hospitales">
+                        Cargando hospitales...
+                    </p>
+
+                    <!-- MAPA -->
+                    <div id="mapa-inicio"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULARIOS -->
+        <section class="formulario-contenedor">
+
+
+            <!-- INICIO DE SESIÓN -->
+            <div id="seccionLogin">
+
+                <h2>¡Qué gusto verte!</h2>
+
+                <p class="subtitulo">
+                    Inicia sesión en tu cuenta
+                </p>
+
+                <form id="formularioLogin">
+
+                    <label for="correoLogin">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correoLogin"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+
+                    <label for="passwordLogin">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="passwordLogin"
+                        placeholder="Escribe tu contraseña"
+                        required
+                    >
+
+                    <button type="submit" id="btnLogin">
+                        Iniciar sesión
+                    </button>
+
+                    <p id="mensajeLogin"></p>
+
+                </form>
+
+                <p class="nota">
+                    ¿Aún no tienes una cuenta?
+
+                    <a href="#" id="mostrarRegistro">
+                        Regístrate aquí
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- REGISTRO DE PACIENTES -->
+            <div id="seccionRegistro" style="display: none;">
+
+                <h2>Crear cuenta</h2>
+
+                <p class="subtitulo">
+                    Regístrate como paciente
+                </p>
+
+                <form id="formularioRegistro">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Escribe tu nombre"
+                        required
+                    >
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Escribe tu contraseña"
+                        required
+                    >
+
+                    <label for="confirmarPassword">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarPassword"
+                        placeholder="Escribe nuevamente tu contraseña"
+                        required
+                    >
+
+                    <button type="submit" id="btnRegistro">
+                        Crear mi cuenta
+                    </button>
+
+                    <p id="mensaje"></p>
+
+                </form>
+
+                <p class="nota">
+
+                    ¿Ya tienes una cuenta?
+
+                    <a href="#" id="mostrarLogin">
+                        Inicia sesión aquí
+                    </a>
+
+                </p>
+
+            </div>
+
+
+            <!-- CAMBIO OBLIGATORIO DE CONTRASEÑA -->
+            <div id="seccionCambioPassword" style="display: none;">
+
+                <h2>¡Bienvenido a MediConnect! 🩷</h2>
+
+                <p class="subtitulo">
+                    Antes de continuar, necesitas crear tu contraseña personal.
+                </p>
+
+                <form id="formularioCambioPassword">
+
+                    <label for="correoCambio">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correoCambio"
+                        readonly
+                        required
+                    >
+
+                    <label for="passwordTemporal">
+                        Contraseña temporal
+                    </label>
+
+                    <input
+                        type="password"
+                        id="passwordTemporal"
+                        placeholder="Escribe tu contraseña temporal"
+                        required
+                    >
+
+                    <label for="nuevaPassword">
+                        Nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="nuevaPassword"
+                        placeholder="Crea una contraseña nueva"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirmarNuevaPassword">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarNuevaPassword"
+                        placeholder="Escribe nuevamente tu contraseña"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="submit" id="btnCambiarPassword">
+                        Guardar nueva contraseña
+                    </button>
+
+                    <p id="mensajeCambioPassword"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <p>MediConnect</p>
+
+    </footer>
+
+
+    <!-- LIBRERÍAS DEL MAPA -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- MAPA DE HOSPITALES -->
+    <script src="/js/mapa-inicio.js"></script>
+
+</body>
+</html>

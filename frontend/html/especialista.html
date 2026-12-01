@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect - Especialista</title>
+
+    <link rel="stylesheet" href="/css/especialista.css">
+    <link rel="icon" type="image/png" href="/html/gatito.jpg">
+
+    <script src="/js/especialista.js" defer></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <div class="logo">
+            <h2>MediConnect</h2>
+            <span>Panel de especialista</span>
+        </div>
+
+        <div class="usuario">
+            <span id="nombreEspecialista">Especialista</span>
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <div>
+                <h1>¡Hola, <span id="saludoEspecialista">especialista</span>! 💗</h1>
+                <p>Bienvenido a tu espacio de trabajo.</p>
+            </div>
+
+            <img src="/html/gatito.jpg" alt="Gatito">
+        </section>
+
+        <section class="estadisticas">
+
+            <article class="tarjeta">
+                <h3>Total de citas</h3>
+                <p id="totalCitas">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Citas de hoy</h3>
+                <p id="citasHoy">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Próxima cita</h3>
+                <p id="proximaCita">Sin citas</p>
+            </article>
+
+        </section>
+
+        <section class="seccion-citas">
+
+            <div class="titulo-seccion">
+                <h2>Mis citas</h2>
+                <p>Consulta las citas que tienes programadas.</p>
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaCitas">
+
+                        <tr>
+                            <td colspan="5">Cargando citas...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

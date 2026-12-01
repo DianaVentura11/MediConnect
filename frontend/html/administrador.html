@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | MediConnect</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- ======================================
+             MENÚ LATERAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Medi<span>Connect</span></h2>
+                <p>Panel administrativo</p>
+            </div>
+
+            <div class="perfil-admin">
+                <div class="avatar" id="avatarAdmin">A</div>
+
+                <div>
+                    <h3 id="nombreAdmin">Administrador</h3>
+                    <p>Administrador</p>
+                </div>
+            </div>
+
+            <nav>
+
+                <a href="#" class="activo" data-seccion="inicioAdmin">
+                    📊 Dashboard
+                </a>
+
+                <a href="#" data-seccion="pacientesAdmin">
+                    👥 Pacientes
+                </a>
+
+                <a href="#" data-seccion="especialistasAdmin">
+                    🩺 Especialistas
+                </a>
+
+                <a href="#" data-seccion="horariosAdmin">
+                    🕒 Horarios
+                </a>
+
+                <a href="#" data-seccion="citasAdmin">
+                    📅 Citas
+                </a>
+
+            </nav>
+
+            <button id="btnCerrarSesion" class="btn-cerrar">
+                Cerrar sesión
+            </button>
+
+        </aside>
+
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="contenido">
+
+
+            <!-- ======================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section id="inicioAdmin" class="vista">
+
+                <div class="encabezado">
+
+                    <div>
+                        <h1>Dashboard 💗</h1>
+                        <p>Resumen general de MediConnect.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- TARJETAS DE ESTADÍSTICAS -->
+
+                <div class="tarjetas-resumen">
+
+                    <div class="tarjeta">
+
+                        <span>👥</span>
+
+                        <h3>Pacientes registrados</h3>
+
+                        <h2 id="totalPacientes">0</h2>
+
+                    </div>
+
+
+                    <div class="tarjeta">
+
+                        <span>🩺</span>
+
+                        <h3>Especialistas registrados</h3>
+
+                        <h2 id="totalEspecialistas">0</h2>
+
+                    </div>
+
+
+                    <div class="tarjeta">
+
+                        <span>📅</span>
+
+                        <h3>Total de citas</h3>
+
+                        <h2 id="totalCitas">0</h2>
+
+                    </div>
+
+
+                    <div class="tarjeta">
+
+                        <span>⏳</span>
+
+                        <h3>Citas pendientes</h3>
+
+                        <h2 id="citasPendientes">0</h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRÁFICAS DEL DASHBOARD -->
+
+                <div class="contenedor-dashboard">
+
+
+                    <!-- GRÁFICA DE ESTADOS -->
+
+                    <div class="tarjeta-grafica">
+
+                        <h2>Citas por estado</h2>
+
+                        <p>Distribución de las citas registradas.</p>
+
+                        <canvas id="graficaEstados"></canvas>
+
+                    </div>
+
+
+                    <!-- GRÁFICA DE ESPECIALIDADES -->
+
+                    <div class="tarjeta-grafica">
+
+                        <h2>Especialistas por especialidad</h2>
+
+                        <p>Distribución de los especialistas.</p>
+
+                        <canvas id="graficaEspecialidades"></canvas>
+
+                    </div>
+
+
+                    <!-- GRÁFICA DE CITAS POR MES -->
+
+                    <div class="tarjeta-grafica grafica-completa">
+
+                        <h2>Citas por mes</h2>
+
+                        <p>Actividad de citas durante el año.</p>
+
+                        <canvas id="graficaCitasMes"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJE DE BIENVENIDA -->
+
+                <div class="bienvenida">
+
+                    <h2>Administración de MediConnect</h2>
+
+                    <p>
+                        Desde este dashboard puedes consultar información
+                        general sobre los pacientes, especialistas y citas
+                        registradas en el sistema.
+                    </p>
+
+                    <span>♡</span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 PACIENTES
+            ====================================== -->
+
+            <section id="pacientesAdmin" class="vista oculto">
+
+                <div class="encabezado">
+
+                    <div>
+                        <h1>Pacientes 💕</h1>
+
+                        <p>
+                            Administra los pacientes registrados en MediConnect.
+                        </p>
+                    </div>
+
+                    <button id="btnNuevoPaciente">
+                        + Nuevo paciente
+                    </button>
+
+                </div>
+
+
+                <div class="contenedor-tabla">
+
+                    <input
+                        type="text"
+                        id="buscarPaciente"
+                        placeholder="Buscar paciente..."
+                    >
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo electrónico</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaPacientes">
+
+                            <tr>
+                                <td colspan="4">Cargando pacientes...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 ESPECIALISTAS
+            ====================================== -->
+
+            <section id="especialistasAdmin" class="vista oculto">
+
+                <div class="encabezado">
+
+                    <div>
+                        <h1>Especialistas 🩺</h1>
+
+                        <p>
+                            Administra las cuentas de los especialistas.
+                        </p>
+                    </div>
+
+                    <button type="button" id="btnNuevoEspecialista">
+                        + Nuevo especialista
+                    </button>
+
+                </div>
+
+
+                <div class="contenedor-tabla">
+
+                    <input
+                        type="text"
+                        id="buscarEspecialista"
+                        placeholder="Buscar especialista..."
+                    >
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Especialidad</th>
+                                <th>Correo electrónico</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaEspecialistas">
+
+                            <tr>
+                                <td colspan="5">Cargando especialistas...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 HORARIOS
+            ====================================== -->
+
+            <section id="horariosAdmin" class="vista oculto">
+
+                <div class="encabezado">
+
+                    <div>
+                        <h1>Horarios de especialistas 🕒</h1>
+
+                        <p>
+                            Administra los días y horarios de atención
+                            de cada especialista.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div id="contenedorHorarios">
+
+                    <p>Cargando horarios...</p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 CITAS
+            ====================================== -->
+
+            <section id="citasAdmin" class="vista oculto">
+
+                <div class="encabezado">
+
+                    <div>
+                        <h1>Administración de citas 📅</h1>
+
+                        <p>
+                            Consulta y administra las citas registradas
+                            en el sistema.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="contenedor-tabla">
+
+                    <input
+                        type="text"
+                        id="buscarCita"
+                        placeholder="Buscar por paciente, especialista o estado..."
+                    >
+
+
+                    <select id="filtroEstadoCita">
+
+                        <option value="">Todos los estados</option>
+
+                        <option value="pendiente">
+                            Pendientes
+                        </option>
+
+                        <option value="confirmada">
+                            Confirmadas
+                        </option>
+
+                        <option value="cancelada">
+                            Canceladas
+                        </option>
+
+                    </select>
+
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Especialista</th>
+                                <th>Especialidad</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaCitas">
+
+                            <tr>
+                                <td colspan="7">Cargando citas...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ======================================
+         MODAL DE PACIENTES Y EDICIÓN
+    ====================================== -->
+
+    <div id="modalUsuario" class="modal oculto">
+
+        <div class="contenido-modal">
+
+            <h2 id="tituloModal">Registrar usuario 💗</h2>
+
+            <form id="formularioUsuario">
+
+                <input type="hidden" id="usuarioId">
+
+                <input type="hidden" id="usuarioRol">
+
+
+                <label for="nombreUsuario">
+                    Nombre completo
+                </label>
+
+                <input
+                    type="text"
+                    id="nombreUsuario"
+                    placeholder="Nombre completo"
+                    required
+                >
+
+
+                <label for="correoUsuario">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="correoUsuario"
+                    placeholder="correo@ejemplo.com"
+                    required
+                >
+
+
+                <label for="passwordUsuario">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="passwordUsuario"
+                    placeholder="Mínimo 8 caracteres"
+                >
+
+
+                <p id="ayudaPassword">
+                    La contraseña es obligatoria para nuevos usuarios.
+                    Al editar, déjala vacía si no deseas cambiarla.
+                </p>
+
+
+                <div class="acciones-modal">
+
+                    <button type="submit" id="btnGuardarUsuario">
+                        Guardar
+                    </button>
+
+                    <button type="button" id="btnCancelarModal">
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ======================================
+         MODAL PARA REGISTRAR ESPECIALISTAS
+    ====================================== -->
+
+    <div id="modalEspecialista" class="modal oculto">
+
+        <div class="contenido-modal">
+
+            <h2>Registrar especialista 🩺</h2>
+
+            <p>
+                Registra los datos del especialista y configura
+                los días y horarios en los que estará disponible.
+            </p>
+
+
+            <form id="formularioEspecialista">
+
+                <label for="nombreEspecialista">
+                    Nombre completo
+                </label>
+
+                <input
+                    type="text"
+                    id="nombreEspecialista"
+                    placeholder="Nombre del especialista"
+                    required
+                >
+
+
+                <label for="correoEspecialista">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="correoEspecialista"
+                    placeholder="correo@ejemplo.com"
+                    required
+                >
+
+
+                <label for="especialidadEspecialista">
+                    Especialidad
+                </label>
+
+                <input
+                    type="text"
+                    id="especialidadEspecialista"
+                    placeholder="Ej. Psicología"
+                    required
+                >
+
+
+                <h3>Horarios disponibles 💗</h3>
+
+
+                <div id="listaHorarios">
+
+                    <div class="horario-especialista">
+
+                        <label>Día de atención</label>
+
+                        <select class="diaSemana" required>
+
+                            <option value="">Selecciona un día</option>
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Miercoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sabado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+
+                        </select>
+
+
+                        <label>Hora de inicio</label>
+
+                        <input
+                            type="time"
+                            class="horaInicio"
+                            required
+                        >
+
+
+                        <label>Hora de finalización</label>
+
+                        <input
+                            type="time"
+                            class="horaFin"
+                            required
+                        >
+
+
+                        <label>Duración de consulta</label>
+
+                        <select class="duracionConsulta">
+
+                            <option value="15">15 minutos</option>
+                            <option value="30" selected>30 minutos</option>
+                            <option value="45">45 minutos</option>
+                            <option value="60">60 minutos</option>
+
+                        </select>
+
+
+                        <button
+                            type="button"
+                            class="btnEliminarHorario"
+                        >
+                            Eliminar horario
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" id="btnAgregarHorario">
+                    + Agregar otro día
+                </button>
+
+
+                <p id="mensajeEspecialista"></p>
+
+
+                <div class="acciones-modal">
+
+                    <button type="submit" id="btnGuardarEspecialista">
+                        Registrar especialista
+                    </button>
+
+                    <button type="button" id="btnCancelarEspecialista">
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ======================================
+         MODAL PARA AGREGAR Y EDITAR HORARIOS
+    ====================================== -->
+
+    <div id="modalHorario" class="modal oculto">
+
+        <div class="contenido-modal">
+
+            <h2 id="tituloModalHorario">
+                Agregar horario 💗
+            </h2>
+
+
+            <form id="formularioHorario">
+
+                <input type="hidden" id="horarioId">
+
+                <input type="hidden" id="especialistaHorarioId">
+
+
+                <label for="diaHorario">
+                    Día de atención
+                </label>
+
+                <select id="diaHorario" required>
+
+                    <option value="">Selecciona un día</option>
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miercoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sabado">Sábado</option>
+                    <option value="Domingo">Domingo</option>
+
+                </select>
+
+
+                <label for="inicioHorario">
+                    Hora de inicio
+                </label>
+
+                <input
+                    type="time"
+                    id="inicioHorario"
+                    required
+                >
+
+
+                <label for="finHorario">
+                    Hora de finalización
+                </label>
+
+                <input
+                    type="time"
+                    id="finHorario"
+                    required
+                >
+
+
+                <label for="duracionHorario">
+                    Duración de consulta
+                </label>
+
+                <select id="duracionHorario" required>
+
+                    <option value="15">15 minutos</option>
+                    <option value="30" selected>30 minutos</option>
+                    <option value="45">45 minutos</option>
+                    <option value="60">60 minutos</option>
+
+                </select>
+
+
+                <p id="mensajeHorario"></p>
+
+
+                <div class="acciones-modal">
+
+                    <button type="submit" id="btnGuardarHorario">
+                        Guardar horario
+                    </button>
+
+                    <button type="button" id="btnCancelarHorario">
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ======================================
+         LIBRERÍA DE GRÁFICAS
+    ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- ======================================
+         JAVASCRIPT DE MEDICONNECT
+    ====================================== -->
+
+    <script src="/js/sesion.js"></script>
+
+    <script src="/js/admin.js"></script>
+
+</body>
+
+</html>
+

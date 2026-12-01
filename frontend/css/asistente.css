@@ -1,0 +1,342 @@
+/* ==========================================
+   MEDIBOT - ASISTENTE VIRTUAL
+========================================== */
+
+.medibot-contenedor {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+    background: #ffffff;
+    border: 1px solid #f5dce5;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(160, 90, 120, 0.08);
+}
+
+
+/* ENCABEZADO */
+
+.medibot-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #d77e9c;
+    color: white;
+}
+
+.medibot-avatar {
+    width: 55px;
+    height: 55px;
+    background: white;
+    color: #d77e9c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.medibot-identidad h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.medibot-identidad p {
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+
+/* BOTON REINICIAR */
+
+.medibot-reiniciar {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.medibot-reiniciar:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
+/* AREA DE CONVERSACION */
+
+.medibot-mensajes {
+    height: 340px;
+    padding: 25px;
+    overflow-y: auto;
+    background: #fff9fb;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* BURBUJAS DE MENSAJES */
+
+.medibot-mensaje {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.medibot-mensaje.bot {
+    align-self: flex-start;
+    background: #fce5ed;
+    color: #694b59;
+    border-bottom-left-radius: 4px;
+}
+
+.medibot-mensaje.usuario {
+    align-self: flex-end;
+    background: #a94d70;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.medibot-mensaje.emergencia {
+    background: #ffe1e1;
+    color: #a52a2a;
+    border: 1px solid #f0a0a0;
+}
+
+
+/* OPCIONES PREDETERMINADAS */
+
+.medibot-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #f5dce5;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.medibot-boton {
+    background: #fff5f8;
+    color: #a94d70;
+    border: 1px solid #e9b6c8;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.medibot-boton:hover {
+    background: #fce5ed;
+    border-color: #d77e9c;
+}
+
+.medibot-boton.seleccionado {
+    background: #a94d70;
+    color: white;
+    border-color: #a94d70;
+}
+
+.medibot-boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.medibot-boton.principal {
+    background: #a94d70;
+    color: white;
+}
+
+.medibot-boton:focus-visible,
+.medibot-reiniciar:focus-visible {
+    outline: 3px solid #694b59;
+    outline-offset: 3px;
+}
+
+
+/* AVISO MEDICO */
+
+.medibot-aviso {
+    padding: 15px 20px;
+    background: #fff5f8;
+    color: #795b69;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 600px) {
+
+    .medibot-encabezado {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .medibot-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .medibot-identidad h2 {
+        font-size: 18px;
+    }
+
+    .medibot-identidad p {
+        font-size: 11px;
+    }
+
+    .medibot-mensajes {
+        height: 300px;
+        padding: 15px;
+    }
+
+    .medibot-mensaje {
+        max-width: 95%;
+    }
+
+    .medibot-boton {
+        width: 100%;
+    }
+
+}
+
+/* ==========================================
+   RESULTADO DEL SISTEMA EXPERTO
+========================================== */
+
+.medibot-resultado {
+
+    background: #ffffff;
+
+    border: 1px solid #efc4d3;
+
+    border-left: 5px solid #d77e9c;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin: 12px 0;
+
+    width: 100%;
+
+    max-width: 550px;
+
+    box-sizing: border-box;
+
+    align-self: flex-start;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    animation: aparecerResultado 0.3s ease;
+
+}
+
+
+.medibot-resultado h3 {
+
+    color: #a94d70;
+
+    font-size: 20px;
+
+    margin: 0 0 18px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #f3d9e3;
+
+}
+
+
+.medibot-resultado-campo {
+
+    background: #fff5f8;
+
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+    border-radius: 10px;
+
+}
+
+
+.medibot-resultado-campo strong {
+
+    display: block;
+
+    color: #a94d70;
+
+    font-size: 13px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.medibot-resultado-campo p {
+
+    color: #694b59;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin: 0;
+
+}
+
+
+.medibot-resultado-aviso {
+
+    font-size: 12px;
+
+    color: #806b74;
+
+    line-height: 1.6;
+
+    margin-top: 15px;
+
+    border-top: 1px solid #f3d9e3;
+
+    padding-top: 12px;
+
+}
+
+
+@keyframes aparecerResultado {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}

@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect | Pacientes</title>
+    <link rel="stylesheet" href="/css/paciente.css">
+    <link rel="stylesheet" href="/css/asistente.css">
+    <script src="/js/sesion.js" defer></script>
+    <script src="/js/paciente.js" defer></script>
+    <script src="/js/asistente.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu">
+
+        <div class="logo">
+            <span>✚</span>
+            <h2>MediConnect</h2>
+        </div>
+
+        <nav>
+            <a href="#" class="activo" data-seccion="inicio">⌂ Inicio</a>
+            <a href="#" data-seccion="especialistas">♧ Especialistas</a>
+            <a href="#" data-seccion="citas">▣ Mis citas</a>
+            <a href="#" data-seccion="asistente">✚ Asistente Virtual</a>
+            <a href="#" data-seccion="perfil">⚙ Mi perfil</a>
+        </nav>
+
+        <button id="btnCerrarSesion">Cerrar sesión</button>
+
+    </aside>
+
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="vista">
+
+            <header class="encabezado">
+
+                <div>
+                    <h1>¡Hola, <span id="nombrePaciente">Paciente</span>!</h1>
+                    <p>Bienvenido a tu espacio de MediConnect.</p>
+                </div>
+
+                <div class="avatar" id="avatarPaciente">P</div>
+
+            </header>
+
+            <section class="bienvenida">
+
+                <div>
+                    <span>MEDICONNECT</span>
+                    <h2>Tu bienestar es nuestra prioridad.</h2>
+                    <p>Encuentra especialistas y mantente al tanto de tus próximas consultas.</p>
+
+                    <button class="boton-principal" onclick="mostrarSeccion('citas')">
+                        Agendar una cita
+                    </button>
+                </div>
+
+                <div class="icono-salud">♡</div>
+
+            </section>
+
+            <section class="seccion">
+
+                <h2>¿Qué deseas hacer hoy?</h2>
+
+                <div class="tarjetas">
+
+                    <div class="tarjeta">
+                        <div class="icono">♧</div>
+                        <h3>Especialistas</h3>
+                        <p>Encuentra profesionales de la salud.</p>
+
+                        <button onclick="mostrarSeccion('especialistas')">
+                            Explorar
+                        </button>
+                    </div>
+
+                    <div class="tarjeta">
+                        <div class="icono">▣</div>
+                        <h3>Mis citas</h3>
+                        <p>Consulta y administra tus citas médicas.</p>
+
+                        <button onclick="mostrarSeccion('citas')">
+                            Ver mis citas
+                        </button>
+                    </div>
+
+                    <div class="tarjeta">
+                        <div class="icono">✿</div>
+                        <h3>Asistente Virtual</h3>
+                        <p>Obtén orientación e información general.</p>
+
+                        <button onclick="mostrarSeccion('asistente')">
+                            Consultar
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ESPECIALISTAS -->
+        <section id="especialistas" class="vista oculto">
+
+            <header class="titulo-seccion">
+                <span>MEDICONNECT</span>
+                <h1>Especialistas</h1>
+                <p>Encuentra al profesional que necesitas.</p>
+            </header>
+
+            <div id="listaEspecialistas" class="tarjetas">
+                <p>Cargando especialistas...</p>
+            </div>
+
+        </section>
+
+        <!-- MIS CITAS -->
+        <section id="citas" class="vista oculto">
+
+            <header class="titulo-seccion">
+                <span>MEDICONNECT</span>
+                <h1>Mis citas</h1>
+                <p>Organiza y consulta tus próximas consultas médicas.</p>
+            </header>
+
+            <!-- RESUMEN DE CITAS -->
+            <section class="resumen-citas">
+
+                <div class="resumen-card">
+
+                    <div class="resumen-icono">♡</div>
+
+                    <div>
+                        <p>Próximas citas</p>
+                        <h2 id="totalProximas">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="resumen-card">
+
+                    <div class="resumen-icono">▣</div>
+
+                    <div>
+                        <p>Citas realizadas</p>
+                        <h2 id="totalRealizadas">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FORMULARIO PARA AGENDAR CITA -->
+            <section class="formulario-cita">
+
+                <div class="formulario-titulo">
+
+                    <div>
+                        <span>NUEVA CONSULTA</span>
+                        <h2>Agenda tu cita</h2>
+                        <p>Completa los siguientes datos para solicitar tu consulta.</p>
+                    </div>
+
+                    <div class="icono-formulario">♡</div>
+
+                </div>
+
+                <form id="formularioCita">
+
+                    <!-- ESPECIALISTA -->
+                    <div class="campo">
+
+                        <label for="especialista">Especialista</label>
+
+                        <select id="especialista" required disabled>
+                            <option value="">Cargando especialistas...</option>
+                        </select>
+
+                        <small>
+                            Selecciona al profesional que deseas consultar.
+                        </small>
+
+                    </div>
+
+                    <!-- ESPECIALIDAD AUTOMÁTICA -->
+                    <div class="campo">
+
+                        <label for="especialidadSeleccionada">Especialidad</label>
+
+                        <input
+                            type="text"
+                            id="especialidadSeleccionada"
+                            placeholder="Se mostrará automáticamente"
+                            readonly
+                        >
+
+                    </div>
+
+                    <!-- FECHA Y HORARIO -->
+                    <div class="campos-dobles">
+
+                        <div class="campo">
+
+                            <label for="fechaCita">Fecha</label>
+
+                            <input
+                                type="date"
+                                id="fechaCita"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="horaCita">Horario</label>
+
+                            <select id="horaCita" required disabled>
+                                <option value="">
+                                    Selecciona un especialista primero
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MOTIVO -->
+                    <div class="campo">
+
+                        <label for="motivoCita">Motivo de consulta</label>
+
+                        <textarea
+                            id="motivoCita"
+                            rows="3"
+                            placeholder="Cuéntanos brevemente el motivo de tu consulta..."
+                        ></textarea>
+
+                    </div>
+
+                    <!-- TIPO DE CITA -->
+                    <div class="tipo-cita">
+
+                        <span>Tipo de consulta</span>
+                        <div>♡ Consulta presencial</div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="boton-principal"
+                        disabled
+                    >
+                        Solicitar cita
+                    </button>
+
+                    <p class="nota-formulario">
+                        Los horarios estarán disponibles según la disponibilidad del especialista.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- PRÓXIMAS CITAS -->
+            <section class="seccion-citas">
+
+                <h2>Próximas citas</h2>
+
+                <div id="listaProximas" class="lista-citas">
+
+                    <div class="estado-vacio">
+                        <span>♡</span>
+                        <h3>Aún no tienes citas</h3>
+                        <p>Cuando agendes una consulta aparecerá aquí.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORIAL -->
+            <section class="seccion-citas">
+
+                <h2>Historial de citas</h2>
+
+                <div id="listaHistorial" class="lista-citas">
+
+                    <div class="estado-vacio">
+                        <span>▣</span>
+                        <h3>Tu historial está vacío</h3>
+                        <p>Aquí aparecerán tus citas anteriores.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+<!-- ASISTENTE VIRTUAL MEDIBOT -->
+<section id="asistente" class="vista oculto">
+
+    <header class="titulo-seccion">
+        <span>MEDICONNECT</span>
+        <h1>Asistente Virtual</h1>
+        <p>Estamos aquí para orientarte.</p>
+    </header>
+
+    <div class="medibot-contenedor">
+
+        <!-- ENCABEZADO DEL CHAT -->
+        <div class="medibot-encabezado">
+
+            <div class="medibot-avatar">
+                ✚
+            </div>
+
+            <div class="medibot-identidad">
+                <h2>MediBot</h2>
+                <p>Asistente virtual de MediConnect</p>
+            </div>
+
+            <button
+                type="button"
+                id="medibotReiniciar"
+                class="medibot-reiniciar">
+                Reiniciar
+            </button>
+
+        </div>
+
+        <!-- CONVERSACION -->
+        <div
+            id="medibotMensajes"
+            class="medibot-mensajes"
+            role="log"
+            aria-live="polite">
+
+            <div class="medibot-mensaje bot">
+                ¡Hola! Soy MediBot, tu asistente virtual
+                de MediConnect.
+            </div>
+
+            <div class="medibot-mensaje bot">
+                ¿En qué puedo ayudarte hoy?
+            </div>
+
+        </div>
+
+        <!-- OPCIONES PREDETERMINADAS -->
+        <div id="medibotOpciones" class="medibot-opciones">
+
+            <button
+                type="button"
+                class="medibot-boton"
+                data-opcion="sintomas">
+
+                Tengo síntomas
+
+            </button>
+
+            <button
+                type="button"
+                class="medibot-boton"
+                data-opcion="ayuda">
+
+                ¿Cómo utilizar MediConnect?
+
+            </button>
+
+        </div>
+
+        <!-- AVISO MEDICO -->
+        <div class="medibot-aviso">
+            MediBot proporciona orientación preliminar.
+            No sustituye una consulta médica.
+            En caso de emergencia llama al 911.
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- MI PERFIL -->
+        <section id="perfil" class="vista oculto">
+
+            <header class="titulo-seccion">
+                <span>MEDICONNECT</span>
+                <h1>Mi perfil</h1>
+                <p>Consulta la información de tu cuenta.</p>
+            </header>
+
+            <div class="perfil">
+
+                <div class="avatar perfil-avatar" id="avatarPerfil">P</div>
+
+                <h2 id="nombrePerfil">Paciente</h2>
+
+                <p class="etiqueta-rol">Paciente</p>
+
+                <div class="datos-perfil">
+
+                    <p>
+                        <strong>Nombre:</strong>
+                        <span id="nombreDato"></span>
+                    </p>
+
+                    <p>
+                        <strong>Correo:</strong>
+                        <span id="correoPerfil"></span>
+                    </p>
+
+                    <p>
+                        <strong>Rol:</strong> Paciente
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
