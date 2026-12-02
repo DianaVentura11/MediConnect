@@ -63,8 +63,6 @@ Desarrollar una plataforma web que permita mejorar la organización y administra
 - Visual Studio Code
 
 ##  Estructura del proyecto
-
-
 MediConnect/
 │
 ├── backend/
@@ -134,6 +132,8 @@ MediConnect/
 │
 ├── .gitignore
 └── README.md
+
+
 
 
 ## Instalación y configuración
