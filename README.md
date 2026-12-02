@@ -2,13 +2,13 @@
 
 **Plataforma web para la gestión y organización de información médica.**
 
-🌐 **Aplicación web:** https://mediconnect-jgbg.onrender.com
+**Aplicación web:** https://mediconnect-jgbg.onrender.com
 
-📁 **Repositorio:** https://github.com/DianaVentura11/MediConnect
+**Repositorio:** https://github.com/DianaVentura11/MediConnect
 
 ---
 
-## 📌 Descripción
+##  Descripción
 
 MediConnect es un sistema web desarrollado para facilitar la gestión y organización de pacientes, especialistas y citas médicas.
 
@@ -16,11 +16,11 @@ La plataforma integra diferentes módulos para la administración de usuarios, g
 
 El sistema cuenta con interfaces diferenciadas para pacientes, especialistas y administradores.
 
-## 🎯 Objetivo
+##  Objetivo
 
 Desarrollar una plataforma web que permita mejorar la organización y administración de información médica, facilitando la interacción entre pacientes, especialistas y administradores mediante herramientas digitales.
 
-## ✨ Funcionalidades principales
+## Funcionalidades principales
 
 - **Pacientes:** registro, inicio de sesión y administración de información.
 - **Especialistas:** módulo para la gestión de especialistas.
@@ -32,7 +32,7 @@ Desarrollar una plataforma web que permita mejorar la organización y administra
 - **Correos electrónicos:** envío de notificaciones mediante configuración SMTP.
 - **Autenticación:** protección de rutas y sesiones mediante JWT.
 
-## 🛠️ Tecnologías utilizadas
+##  Tecnologías utilizadas
 
 ### Frontend
 - HTML5
@@ -62,7 +62,7 @@ Desarrollar una plataforma web que permita mejorar la organización y administra
 - GitHub
 - Visual Studio Code
 
-## 📂 Estructura del proyecto
+##  Estructura del proyecto
 
 
 MediConnect/
@@ -136,7 +136,7 @@ MediConnect/
 └── README.md
 
 
-## ⚙️ Instalación y configuración
+## Instalación y configuración
 
 ### 1. Clonar el repositorio
 
@@ -156,7 +156,7 @@ npm install
 
 Crear un archivo `.env` dentro de la carpeta `backend` con las variables necesarias:
 
-```env
+
 PORT=3000
 MONGODB_URI=
 JWT_SECRET=
@@ -166,7 +166,7 @@ SMTP_SECURE=
 SMTP_USER=
 SMTP_PASS=
 SMTP_FROM=
-```
+
 
 Completar cada variable con los valores correspondientes.
 
@@ -188,7 +188,7 @@ Abrir el navegador e ingresar a:
 http://localhost:3000
 
 
-## ☁️ Despliegue
+##  Despliegue
 
 MediConnect se encuentra publicado en Render y utiliza MongoDB Atlas como servicio de base de datos.
 
@@ -196,13 +196,13 @@ MediConnect se encuentra publicado en Render y utiliza MongoDB Atlas como servic
 - **Base de datos:** MongoDB Atlas.
 - **Repositorio:** GitHub.
 
-🌐 **Enlace de acceso:** https://mediconnect-jgbg.onrender.com
+ **Enlace de acceso:** https://mediconnect-jgbg.onrender.com
 
-## 🔐 Seguridad
+##  Seguridad
 
 El sistema implementa mecanismos de autenticación mediante JSON Web Token (JWT), protección de contraseñas con BcryptJS y configuración de credenciales mediante variables de entorno.
 
-## 👩‍💻 Proyecto académico presentado por:
+##  Proyecto académico presentado por:
 + Castillo Cenobio José Ángel 
 + González Ventura Diana Isabel
 + Orta Pedroza Andrea Elizabeth
@@ -213,4 +213,4 @@ El sistema implementa mecanismos de autenticación mediante JSON Web Token (JWT)
 
 ---
 
-*MedConnect - Conectando tecnología y organización.* 🩷
+
