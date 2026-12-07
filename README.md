@@ -212,7 +212,7 @@ MediConnect se encuentra publicado en Render y utiliza MongoDB Atlas como servic
 
 El sistema implementa mecanismos de autenticación mediante JSON Web Token (JWT), protección de contraseñas con BcryptJS y configuración de credenciales mediante variables de entorno.
 
-##  Proyecto académico
+##  INTEGRANTES
 
 + Castillo Cenobio José Angel
 + González Ventura Diana Isabel
@@ -221,5 +221,4 @@ El sistema implementa mecanismos de autenticación mediante JSON Web Token (JWT)
 **GitHub:** [DianaVentura11/MediConnect](https://github.com/DianaVentura11/MediConnect)
 
 ---
-
 
